@@ -231,6 +231,11 @@
   @media (max-width:820px){ .wz-layout{grid-template-columns:1fr} }
   .wz-step{display:none}
   .wz-step.active{display:block}
+  /* assistente por fases: só a fase atual aparece na tela; os dados já
+     informados no formulário inicial não são pedidos de novo */
+  .wz-phase-hide{display:none !important}
+  .wz-step .wz-prefilled{display:none}
+  @media (max-width:820px){ .wz-steps-nav{display:none} }
   .wz-step h3{font-size:1.22rem;margin-bottom:4px}
   .wz-step .wz-step-sub{color:var(--muted);font-size:.92rem;margin-bottom:6px}
   .wz-side{background:var(--teal-deep);color:#fff;border-radius:16px;padding:22px 20px;position:sticky;top:84px}
@@ -700,11 +705,11 @@
               <!-- PASSO 1 -->
               <div class="wz-step active" data-step="voce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="wf-nome"><label for="wzNome">Nome completo</label><input type="text" id="wzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="wf-fone"><label for="wzFone">WhatsApp</label><input type="tel" id="wzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="wf-email"><label for="wzEmail">E-mail</label><input type="email" id="wzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="wf-doc"><label for="wzDoc" id="wzLabelDoc">CPF ou CNPJ</label><input type="text" id="wzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="wzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="wf-nome"><label for="wzNome">Nome completo</label><input type="text" id="wzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="wf-fone"><label for="wzFone">WhatsApp</label><input type="tel" id="wzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="wf-email"><label for="wzEmail">E-mail</label><input type="email" id="wzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="wf-doc"><label for="wzDoc" id="wzLabelDoc">CPF ou CNPJ</label><input type="text" id="wzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="wzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="wf-nasc"><label for="wzNasc">Data de nascimento</label><input type="text" id="wzNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="wf-civil"><label for="wzCivil">Estado civil</label>
                   <select id="wzCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -826,10 +831,10 @@
               <!-- SEGURO VIDA — PASSO 1 -->
               <div class="wz-step" data-step="vidavoce">
                 <h3>Vamos começar com o básico.</h3>
-                <div class="field" id="vf-nome"><label for="vzNome">Nome completo</label><input type="text" id="vzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="vf-fone"><label for="vzFone">WhatsApp</label><input type="tel" id="vzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="vf-email"><label for="vzEmail">E-mail</label><input type="email" id="vzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="vf-doc"><label for="vzDoc" id="vzLabelDoc">CPF ou CNPJ</label><input type="text" id="vzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="vzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <div class="field wz-prefilled" id="vf-nome"><label for="vzNome">Nome completo</label><input type="text" id="vzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="vf-fone"><label for="vzFone">WhatsApp</label><input type="tel" id="vzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="vf-email"><label for="vzEmail">E-mail</label><input type="email" id="vzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="vf-doc"><label for="vzDoc" id="vzLabelDoc">CPF ou CNPJ</label><input type="text" id="vzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="vzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="vf-nasc"><label for="vzNasc">Data de nascimento</label><input type="text" id="vzNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="vf-civil"><label for="vzCivil">Estado civil</label>
                   <select id="vzCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -868,10 +873,10 @@
               <!-- SEGURO RESIDENCIAL — PASSO 1 -->
               <div class="wz-step" data-step="resvoce">
                 <h3>Vamos começar com o básico.</h3>
-                <div class="field" id="rf-nome"><label for="rzNome">Nome completo</label><input type="text" id="rzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="rf-fone"><label for="rzFone">WhatsApp</label><input type="tel" id="rzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="rf-email"><label for="rzEmail">E-mail</label><input type="email" id="rzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="rf-doc"><label for="rzDoc" id="rzLabelDoc">CPF ou CNPJ</label><input type="text" id="rzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="rzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <div class="field wz-prefilled" id="rf-nome"><label for="rzNome">Nome completo</label><input type="text" id="rzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="rf-fone"><label for="rzFone">WhatsApp</label><input type="tel" id="rzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="rf-email"><label for="rzEmail">E-mail</label><input type="email" id="rzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="rf-doc"><label for="rzDoc" id="rzLabelDoc">CPF ou CNPJ</label><input type="text" id="rzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="rzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="rf-nasc"><label for="rzNasc">Data de nascimento</label><input type="text" id="rzNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="rf-civil"><label for="rzCivil">Estado civil</label>
                   <select id="rzCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -920,10 +925,10 @@
                 <h3>Me conta mais sobre você</h3>
                 <p class="wz-step-sub">Leva uns 3 minutos. Com essas respostas, o corretor já chega com as opções certas para o seu perfil.</p>
                 <p class="wz-note show">Para você (CPF): planos regionais. Para empresa (CNPJ): planos regionais e nacionais.</p>
-                <div class="field" id="sf-nome"><label for="szNome">Nome completo</label><input type="text" id="szNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="sf-fone"><label for="szFone">WhatsApp</label><input type="tel" id="szFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="sf-email"><label for="szEmail">E-mail</label><input type="email" id="szEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="sf-doc"><label for="szDoc" id="szLabelDoc">CPF ou CNPJ</label><input type="text" id="szDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="szErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <div class="field wz-prefilled" id="sf-nome"><label for="szNome">Nome completo</label><input type="text" id="szNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="sf-fone"><label for="szFone">WhatsApp</label><input type="tel" id="szFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="sf-email"><label for="szEmail">E-mail</label><input type="email" id="szEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="sf-doc"><label for="szDoc" id="szLabelDoc">CPF ou CNPJ</label><input type="text" id="szDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="szErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="sf-nasc"><label for="szNasc">Data de nascimento</label><input type="text" id="szNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="sf-civil"><label for="szCivil">Estado civil</label>
                   <select id="szCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -950,10 +955,10 @@
               <div class="wz-step" data-step="consvoce">
                 <h3>Conte um pouco sobre você</h3>
                 <p class="wz-step-sub">Vamos entender seu perfil para achar o consórcio certo.</p>
-                <div class="field" id="cf-nome"><label for="czNome">Nome completo</label><input type="text" id="czNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="cf-fone"><label for="czFone">WhatsApp</label><input type="tel" id="czFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="cf-email"><label for="czEmail">E-mail</label><input type="email" id="czEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="cf-doc"><label for="czDoc" id="czLabelDoc">CPF ou CNPJ</label><input type="text" id="czDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="czErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <div class="field wz-prefilled" id="cf-nome"><label for="czNome">Nome completo</label><input type="text" id="czNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="cf-fone"><label for="czFone">WhatsApp</label><input type="tel" id="czFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="cf-email"><label for="czEmail">E-mail</label><input type="email" id="czEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="cf-doc"><label for="czDoc" id="czLabelDoc">CPF ou CNPJ</label><input type="text" id="czDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="czErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="cf-nasc"><label for="czNasc">Data de nascimento</label><input type="text" id="czNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="cf-civil"><label for="czCivil">Estado civil</label>
                   <select id="czCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -990,11 +995,11 @@
               <!-- SEGURO MOTO — PASSO 1 -->
               <div class="wz-step" data-step="motovoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="mf-nome"><label for="mzNome">Nome completo</label><input type="text" id="mzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="mf-fone"><label for="mzFone">WhatsApp</label><input type="tel" id="mzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="mf-email"><label for="mzEmail">E-mail</label><input type="email" id="mzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="mf-doc"><label for="mzDoc" id="mzLabelDoc">CPF ou CNPJ</label><input type="text" id="mzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="mzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="mf-nome"><label for="mzNome">Nome completo</label><input type="text" id="mzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="mf-fone"><label for="mzFone">WhatsApp</label><input type="tel" id="mzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="mf-email"><label for="mzEmail">E-mail</label><input type="email" id="mzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="mf-doc"><label for="mzDoc" id="mzLabelDoc">CPF ou CNPJ</label><input type="text" id="mzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="mzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="mf-nasc"><label for="mzNasc">Data de nascimento</label><input type="text" id="mzNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="mf-civil"><label for="mzCivil">Estado civil</label>
                   <select id="mzCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1118,10 +1123,10 @@
               <div class="wz-step" data-step="viagemvoce">
                 <h3>Vamos começar com você.</h3>
                 <p class="wz-step-sub">Você não precisa se preocupar: seus dados estão seguros por aqui.</p>
-                <div class="field" id="gf-nome"><label for="vgNome">Nome completo</label><input type="text" id="vgNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="gf-fone"><label for="vgFone">WhatsApp</label><input type="tel" id="vgFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="gf-email"><label for="vgEmail">E-mail</label><input type="email" id="vgEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="gf-doc"><label for="vgDoc" id="vgLabelDoc">CPF ou CNPJ</label><input type="text" id="vgDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="vgErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <div class="field wz-prefilled" id="gf-nome"><label for="vgNome">Nome completo</label><input type="text" id="vgNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="gf-fone"><label for="vgFone">WhatsApp</label><input type="tel" id="vgFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="gf-email"><label for="vgEmail">E-mail</label><input type="email" id="vgEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="gf-doc"><label for="vgDoc" id="vgLabelDoc">CPF ou CNPJ</label><input type="text" id="vgDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="vgErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="gf-nasc"><label for="vgNasc">Data de nascimento</label><input type="text" id="vgNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="gf-civil"><label for="vgCivil">Estado civil</label>
                   <select id="vgCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1161,10 +1166,10 @@
               <div class="wz-step" data-step="acidvoce">
                 <h3>Me conta sobre você</h3>
                 <p class="wz-step-sub">Esses dados são do segurado. Seus dados ficam protegidos.</p>
-                <div class="field" id="af-nome"><label for="azNome">Nome completo</label><input type="text" id="azNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="af-fone"><label for="azFone">WhatsApp</label><input type="tel" id="azFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="af-email"><label for="azEmail">E-mail</label><input type="email" id="azEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="af-doc"><label for="azDoc" id="azLabelDoc">CPF ou CNPJ</label><input type="text" id="azDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="azErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <div class="field wz-prefilled" id="af-nome"><label for="azNome">Nome completo</label><input type="text" id="azNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="af-fone"><label for="azFone">WhatsApp</label><input type="tel" id="azFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="af-email"><label for="azEmail">E-mail</label><input type="email" id="azEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="af-doc"><label for="azDoc" id="azLabelDoc">CPF ou CNPJ</label><input type="text" id="azDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="azErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="af-nasc"><label for="azNasc">Data de nascimento</label><input type="text" id="azNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="af-civil"><label for="azCivil">Estado civil</label>
                   <select id="azCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1201,10 +1206,10 @@
               <div class="wz-step" data-step="bikevoce">
                 <h3>Um pouquinho sobre você</h3>
                 <p class="wz-step-sub">Leva só 1 minutinho. Suas respostas ficam salvas a cada passo.</p>
-                <div class="field" id="bf-nome"><label for="bzNome">Nome completo</label><input type="text" id="bzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="bf-fone"><label for="bzFone">WhatsApp</label><input type="tel" id="bzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="bf-email"><label for="bzEmail">E-mail</label><input type="email" id="bzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="bf-doc"><label for="bzDoc" id="bzLabelDoc">CPF ou CNPJ</label><input type="text" id="bzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="bzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <div class="field wz-prefilled" id="bf-nome"><label for="bzNome">Nome completo</label><input type="text" id="bzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="bf-fone"><label for="bzFone">WhatsApp</label><input type="tel" id="bzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="bf-email"><label for="bzEmail">E-mail</label><input type="email" id="bzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="bf-doc"><label for="bzDoc" id="bzLabelDoc">CPF ou CNPJ</label><input type="text" id="bzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="bzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="bf-nasc"><label for="bzNasc">Data de nascimento</label><input type="text" id="bzNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="bf-civil"><label for="bzCivil">Estado civil</label>
                   <select id="bzCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1239,11 +1244,11 @@
               <!-- EQUIPAMENTOS PORTÁTEIS — PASSO 1 -->
               <div class="wz-step" data-step="equipvoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="ef-nome"><label for="ezNome">Nome completo</label><input type="text" id="ezNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="ef-fone"><label for="ezFone">WhatsApp</label><input type="tel" id="ezFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="ef-email"><label for="ezEmail">E-mail</label><input type="email" id="ezEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="ef-doc"><label for="ezDoc" id="ezLabelDoc">CPF ou CNPJ</label><input type="text" id="ezDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="ezErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="ef-nome"><label for="ezNome">Nome completo</label><input type="text" id="ezNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="ef-fone"><label for="ezFone">WhatsApp</label><input type="tel" id="ezFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="ef-email"><label for="ezEmail">E-mail</label><input type="email" id="ezEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="ef-doc"><label for="ezDoc" id="ezLabelDoc">CPF ou CNPJ</label><input type="text" id="ezDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="ezErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="ef-nasc"><label for="ezNasc">Data de nascimento</label><input type="text" id="ezNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="ef-civil"><label for="ezCivil">Estado civil</label>
                   <select id="ezCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1280,11 +1285,11 @@
               <!-- SEGURO EDUCACIONAL — PASSO ÚNICO -->
               <div class="wz-step" data-step="educvoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="df-nome"><label for="edNome">Nome completo</label><input type="text" id="edNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="df-fone"><label for="edFone">WhatsApp</label><input type="tel" id="edFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="df-email"><label for="edEmail">E-mail</label><input type="email" id="edEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="df-doc"><label for="edDoc" id="edLabelDoc">CPF ou CNPJ</label><input type="text" id="edDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="edErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="df-nome"><label for="edNome">Nome completo</label><input type="text" id="edNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="df-fone"><label for="edFone">WhatsApp</label><input type="tel" id="edFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="df-email"><label for="edEmail">E-mail</label><input type="email" id="edEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="df-doc"><label for="edDoc" id="edLabelDoc">CPF ou CNPJ</label><input type="text" id="edDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="edErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="df-nasc"><label for="edNasc">Data de nascimento</label><input type="text" id="edNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="df-civil"><label for="edCivil">Estado civil</label>
                   <select id="edCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1304,11 +1309,11 @@
               <!-- SEGURO ODONTOLÓGICO — PASSO ÚNICO -->
               <div class="wz-step" data-step="odontovoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="of-nome"><label for="odNome">Nome completo</label><input type="text" id="odNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="of-fone"><label for="odFone">WhatsApp</label><input type="tel" id="odFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="of-email"><label for="odEmail">E-mail</label><input type="email" id="odEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="of-doc"><label for="odDoc" id="odLabelDoc">CPF ou CNPJ</label><input type="text" id="odDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="odErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="of-nome"><label for="odNome">Nome completo</label><input type="text" id="odNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="of-fone"><label for="odFone">WhatsApp</label><input type="tel" id="odFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="of-email"><label for="odEmail">E-mail</label><input type="email" id="odEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="of-doc"><label for="odDoc" id="odLabelDoc">CPF ou CNPJ</label><input type="text" id="odDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="odErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="of-nasc"><label for="odNasc">Data de nascimento</label><input type="text" id="odNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="of-civil"><label for="odCivil">Estado civil</label>
                   <select id="odCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option></select>
@@ -1328,11 +1333,11 @@
               <!-- SEGURO PET — PASSO ÚNICO -->
               <div class="wz-step" data-step="petvoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="pf-nome"><label for="pzNome">Nome completo</label><input type="text" id="pzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="pf-fone"><label for="pzFone">WhatsApp</label><input type="tel" id="pzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="pf-email"><label for="pzEmail">E-mail</label><input type="email" id="pzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="pf-doc"><label for="pzDoc" id="pzLabelDoc">CPF ou CNPJ</label><input type="text" id="pzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="pzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="pf-nome"><label for="pzNome">Nome completo</label><input type="text" id="pzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="pf-fone"><label for="pzFone">WhatsApp</label><input type="tel" id="pzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="pf-email"><label for="pzEmail">E-mail</label><input type="email" id="pzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="pf-doc"><label for="pzDoc" id="pzLabelDoc">CPF ou CNPJ</label><input type="text" id="pzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="pzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="pf-nasc"><label for="pzNasc">Data de nascimento</label><input type="text" id="pzNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="pf-civil"><label for="pzCivil">Estado civil</label>
                   <select id="pzCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1352,11 +1357,11 @@
               <!-- SEGURO FROTA — PASSO 1 -->
               <div class="wz-step" data-step="frotavoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="ff-nome"><label for="fzNome">Nome completo</label><input type="text" id="fzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="ff-fone"><label for="fzFone">WhatsApp</label><input type="tel" id="fzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="ff-email"><label for="fzEmail">E-mail</label><input type="email" id="fzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="ff-doc"><label for="fzDoc" id="fzLabelDoc">CPF ou CNPJ</label><input type="text" id="fzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="fzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="ff-nome"><label for="fzNome">Nome completo</label><input type="text" id="fzNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="ff-fone"><label for="fzFone">WhatsApp</label><input type="tel" id="fzFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="ff-email"><label for="fzEmail">E-mail</label><input type="email" id="fzEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="ff-doc"><label for="fzDoc" id="fzLabelDoc">CPF ou CNPJ</label><input type="text" id="fzDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="fzErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="ff-nasc"><label for="fzNasc">Data de nascimento</label><input type="text" id="fzNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="ff-civil"><label for="fzCivil">Estado civil</label>
                   <select id="fzCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1388,11 +1393,11 @@
               <!-- D&O E RC — PASSO ÚNICO -->
               <div class="wz-step" data-step="dovoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="dof-nome"><label for="doNome">Nome completo</label><input type="text" id="doNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="dof-fone"><label for="doFone">WhatsApp</label><input type="tel" id="doFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="dof-email"><label for="doEmail">E-mail</label><input type="email" id="doEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="dof-doc"><label for="doDoc" id="doLabelDoc">CPF ou CNPJ</label><input type="text" id="doDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="doErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="dof-nome"><label for="doNome">Nome completo</label><input type="text" id="doNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="dof-fone"><label for="doFone">WhatsApp</label><input type="tel" id="doFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="dof-email"><label for="doEmail">E-mail</label><input type="email" id="doEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="dof-doc"><label for="doDoc" id="doLabelDoc">CPF ou CNPJ</label><input type="text" id="doDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="doErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="dof-nasc"><label for="doNasc">Data de nascimento</label><input type="text" id="doNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="dof-civil"><label for="doCivil">Estado civil</label>
                   <select id="doCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1412,11 +1417,11 @@
               <!-- SEGURO AGRÍCOLA — PASSO ÚNICO -->
               <div class="wz-step" data-step="agrivoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="agf-nome"><label for="agNome">Nome completo</label><input type="text" id="agNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="agf-fone"><label for="agFone">WhatsApp</label><input type="tel" id="agFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="agf-email"><label for="agEmail">E-mail</label><input type="email" id="agEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="agf-doc"><label for="agDoc" id="agLabelDoc">CPF ou CNPJ</label><input type="text" id="agDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="agErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="agf-nome"><label for="agNome">Nome completo</label><input type="text" id="agNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="agf-fone"><label for="agFone">WhatsApp</label><input type="tel" id="agFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="agf-email"><label for="agEmail">E-mail</label><input type="email" id="agEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="agf-doc"><label for="agDoc" id="agLabelDoc">CPF ou CNPJ</label><input type="text" id="agDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="agErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="agf-nasc"><label for="agNasc">Data de nascimento</label><input type="text" id="agNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="agf-civil"><label for="agCivil">Estado civil</label>
                   <select id="agCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1436,11 +1441,11 @@
               <!-- EQUIPAMENTOS E MÁQUINAS — PASSO 1 -->
               <div class="wz-step" data-step="maqvoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="mqf-nome"><label for="mqNome">Nome completo</label><input type="text" id="mqNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="mqf-fone"><label for="mqFone">WhatsApp</label><input type="tel" id="mqFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="mqf-email"><label for="mqEmail">E-mail</label><input type="email" id="mqEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="mqf-doc"><label for="mqDoc" id="mqLabelDoc">CPF ou CNPJ</label><input type="text" id="mqDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="mqErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="mqf-nome"><label for="mqNome">Nome completo</label><input type="text" id="mqNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="mqf-fone"><label for="mqFone">WhatsApp</label><input type="tel" id="mqFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="mqf-email"><label for="mqEmail">E-mail</label><input type="email" id="mqEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="mqf-doc"><label for="mqDoc" id="mqLabelDoc">CPF ou CNPJ</label><input type="text" id="mqDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="mqErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="mqf-nasc"><label for="mqNasc">Data de nascimento</label><input type="text" id="mqNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="mqf-civil"><label for="mqCivil">Estado civil</label>
                   <select id="mqCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1485,11 +1490,11 @@
               <!-- SEGURO FIANÇA LOCATÍCIA — PASSO ÚNICO -->
               <div class="wz-step" data-step="fiancavoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="fif-nome"><label for="fiNome">Nome completo</label><input type="text" id="fiNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="fif-fone"><label for="fiFone">WhatsApp</label><input type="tel" id="fiFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="fif-email"><label for="fiEmail">E-mail</label><input type="email" id="fiEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="fif-doc"><label for="fiDoc" id="fiLabelDoc">CPF ou CNPJ</label><input type="text" id="fiDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="fiErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="fif-nome"><label for="fiNome">Nome completo</label><input type="text" id="fiNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="fif-fone"><label for="fiFone">WhatsApp</label><input type="tel" id="fiFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="fif-email"><label for="fiEmail">E-mail</label><input type="email" id="fiEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="fif-doc"><label for="fiDoc" id="fiLabelDoc">CPF ou CNPJ</label><input type="text" id="fiDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="fiErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="fif-nasc"><label for="fiNasc">Data de nascimento</label><input type="text" id="fiNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="fif-civil"><label for="fiCivil">Estado civil</label>
                   <select id="fiCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1509,11 +1514,11 @@
               <!-- SEGURO GARANTIA — PASSO ÚNICO -->
               <div class="wz-step" data-step="garantiavoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="gaf-nome"><label for="gaNome">Nome completo</label><input type="text" id="gaNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="gaf-fone"><label for="gaFone">WhatsApp</label><input type="tel" id="gaFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="gaf-email"><label for="gaEmail">E-mail</label><input type="email" id="gaEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="gaf-doc"><label for="gaDoc" id="gaLabelDoc">CPF ou CNPJ</label><input type="text" id="gaDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="gaErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="gaf-nome"><label for="gaNome">Nome completo</label><input type="text" id="gaNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="gaf-fone"><label for="gaFone">WhatsApp</label><input type="tel" id="gaFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="gaf-email"><label for="gaEmail">E-mail</label><input type="email" id="gaEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="gaf-doc"><label for="gaDoc" id="gaLabelDoc">CPF ou CNPJ</label><input type="text" id="gaDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="gaErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="gaf-nasc"><label for="gaNasc">Data de nascimento</label><input type="text" id="gaNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="gaf-civil"><label for="gaCivil">Estado civil</label>
                   <select id="gaCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -1533,11 +1538,11 @@
               <!-- RISCO DE ENGENHARIA — PASSO ÚNICO -->
               <div class="wz-step" data-step="riscovoce">
                 <h3>Você</h3>
-                <p class="wz-step-sub">Confira seus dados e complete o que falta.</p>
-                <div class="field" id="ref-nome"><label for="reNome">Nome completo</label><input type="text" id="reNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
-                <div class="field" id="ref-fone"><label for="reFone">WhatsApp</label><input type="tel" id="reFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
-                <div class="field" id="ref-email"><label for="reEmail">E-mail</label><input type="email" id="reEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
-                <div class="field" id="ref-doc"><label for="reDoc" id="reLabelDoc">CPF ou CNPJ</label><input type="text" id="reDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="reErrDoc">Digite um CPF ou CNPJ válido.</p></div>
+                <p class="wz-step-sub">Complete o que falta.</p>
+                <div class="field wz-prefilled" id="ref-nome"><label for="reNome">Nome completo</label><input type="text" id="reNome" placeholder="Nome completo" autocomplete="name" /><p class="err">Conta pra gente o seu nome.</p></div>
+                <div class="field wz-prefilled" id="ref-fone"><label for="reFone">WhatsApp</label><input type="tel" id="reFone" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" /><p class="err">Digite seu WhatsApp com DDD.</p></div>
+                <div class="field wz-prefilled" id="ref-email"><label for="reEmail">E-mail</label><input type="email" id="reEmail" placeholder="voce@email.com" autocomplete="email" /><p class="err">Digite um e-mail válido.</p></div>
+                <div class="field wz-prefilled" id="ref-doc"><label for="reDoc" id="reLabelDoc">CPF ou CNPJ</label><input type="text" id="reDoc" placeholder="Só os números" inputmode="numeric" autocomplete="off" /><p class="err" id="reErrDoc">Digite um CPF ou CNPJ válido.</p></div>
                 <div class="field" id="ref-nasc"><label for="reNasc">Data de nascimento</label><input type="text" id="reNasc" class="date-mask" placeholder="DD/MM/AAAA" inputmode="numeric" autocomplete="bday" /><p class="err">Digite a data no formato DD/MM/AAAA, com uma data válida.</p></div>
                 <div class="field" id="ref-civil"><label for="reCivil">Estado civil</label>
                   <select id="reCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a) ou mora junto há mais de 2 anos</option><option>Viúvo(a)</option><option>Divorciado(a) ou separado(a)</option></select>
@@ -2550,7 +2555,24 @@
   });
   /* Um CEP só bloqueia o avanço se: formato incompleto, consulta em andamento
      ou CEP confirmado como inexistente. Serviço fora do ar não bloqueia. */
+  /* Um campo escondido não é validado agora: ou está em outra fase (e já
+     foi validado quando apareceu), ou é um campo condicional fechado, ou
+     é um dado já informado e validado no formulário inicial. */
+  function unitHidden(u, phaseAware){
+    var n = u;
+    while (n && n !== wizardEl){
+      if (n.classList){
+        if (phaseAware && n.classList.contains("wz-phase-hide")) return true;
+        if (n.classList.contains("wz-prefilled")) return true;
+        if (n.classList.contains("conditional") && !n.classList.contains("show")) return true;
+      }
+      n = n.parentElement;
+    }
+    return false;
+  }
   function checkCepField(fieldId, input){
+    var f0 = document.getElementById(fieldId);
+    if (f0 && unitHidden(f0, true)){ f0.classList.remove("invalid"); f0.classList.remove("cep-bad"); return true; }
     var digitsOk = onlyDigits(input.value).length === 8;
     var state = cepState(input);
     var bad = !digitsOk || state === "notfound" || state === "loading";
@@ -2755,8 +2777,8 @@
     return dt.getFullYear()===y && dt.getMonth()===mo-1 && dt.getDate()===d;
   }
   function radioVal(name){ var el = document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ""; }
-  function setFieldInvalid(id, bad){ var el = document.getElementById(id); if(el) el.classList.toggle("invalid", bad); return !bad; }
-  function setGroupInvalid(id, bad){ var el = document.getElementById(id); if(el) el.classList.toggle("invalid", bad); return !bad; }
+  function setFieldInvalid(id, bad){ var el = document.getElementById(id); if(!el) return true; if (unitHidden(el, true)){ el.classList.remove("invalid"); return true; } el.classList.toggle("invalid", bad); return !bad; }
+  function setGroupInvalid(id, bad){ var el = document.getElementById(id); if(!el) return true; if (unitHidden(el, true)){ el.classList.remove("invalid"); return true; } el.classList.toggle("invalid", bad); return !bad; }
   document.querySelectorAll(".radio-group").forEach(function(g){
     g.addEventListener("change", function(){ g.classList.remove("invalid"); });
   });
@@ -2803,6 +2825,92 @@
     });
   });
 
+  /* ----- assistente por fases: uma tela por vez -----
+     Cada passo é dividido em fases de até 3 perguntas (um .field ou
+     .radio-group cada). Só a fase atual aparece na tela; ao avançar, a
+     fase anterior some por completo. A validação continua sendo a mesma
+     (validateStep), mas os marcadores de erro ignoram campos escondidos
+     — ver unitHidden — então só a fase atual é validada. O progresso
+     ("Passo X de Y") conta fases, não passos. */
+  var PHASE_MAX = 3;
+  var currentPhase = 0;
+  var phaseByStep = {};
+  function stepEl(key){ return wizardEl.querySelector('.wz-step[data-step="' + key + '"]'); }
+  function analyzeStep(el){
+    /* os campos pré-preenchidos (nome, WhatsApp, e-mail, CPF/CNPJ) não
+       entram nas fases: eles já foram informados e não aparecem na tela */
+    var units = Array.prototype.slice.call(el.querySelectorAll(".field, .radio-group")).filter(function(u){
+      var n = u;
+      while (n && n !== el){
+        if (n.classList && n.classList.contains("wz-prefilled")) return false;
+        n = n.parentElement;
+      }
+      return true;
+    });
+    var phases = [];
+    var i;
+    for (i = 0; i < units.length; i += PHASE_MAX) phases.push(units.slice(i, i + PHASE_MAX));
+    if (phases.length > 1 && phases[phases.length-1].length === 1) phases[phases.length-1].unshift(phases[phases.length-2].pop());
+    if (!phases.length) phases = [[]];
+    /* cada nota (.wz-note) acompanha a fase da pergunta anterior a ela */
+    var notes = phases.map(function(){ return []; });
+    Array.prototype.slice.call(el.querySelectorAll(".wz-note")).forEach(function(nt){
+      var prevIdx = -1;
+      for (var u = 0; u < units.length; u++){
+        if (units[u].compareDocumentPosition(nt) & Node.DOCUMENT_POSITION_FOLLOWING) prevIdx = u; else break;
+      }
+      var ph = 0;
+      if (prevIdx >= 0){ for (var p = 0; p < phases.length; p++) if (phases[p].indexOf(units[prevIdx]) !== -1) ph = p; }
+      notes[ph].push(nt);
+    });
+    return {phases: phases, notes: notes};
+  }
+  function phaseVisible(an, pi){
+    var ph = an.phases[pi] || [];
+    for (var i = 0; i < ph.length; i++) if (!unitHidden(ph[i], false)) return true;
+    return false;
+  }
+  function resolvePhase(an, wanted){
+    var idx = Math.max(0, Math.min(wanted, an.phases.length - 1));
+    var i;
+    for (i = idx; i >= 0; i--) if (phaseVisible(an, i)) return i;
+    for (i = idx + 1; i < an.phases.length; i++) if (phaseVisible(an, i)) return i;
+    return 0;
+  }
+  function applyPhase(){
+    var el = stepEl(stepKeys[currentStep]);
+    if (!el) return;
+    var an = analyzeStep(el);
+    currentPhase = resolvePhase(an, currentPhase);
+    an.phases.forEach(function(ph, pi){
+      ph.forEach(function(u){ u.classList.toggle("wz-phase-hide", pi !== currentPhase); });
+    });
+    an.notes.forEach(function(ns, pi){
+      ns.forEach(function(nt){ nt.classList.toggle("wz-phase-hide", pi !== currentPhase); });
+    });
+    phaseByStep[stepKeys[currentStep]] = currentPhase;
+  }
+  function stepPhaseCount(key){
+    var el = stepEl(key);
+    if (!el) return 1;
+    var an = analyzeStep(el);
+    var n = 0;
+    for (var i = 0; i < an.phases.length; i++) if (phaseVisible(an, i)) n++;
+    return Math.max(n, 1);
+  }
+  function stepPhasePosition(key){
+    var el = stepEl(key);
+    if (!el) return 0;
+    var an = analyzeStep(el);
+    var pos = 0;
+    for (var i = 0; i < currentPhase && i < an.phases.length; i++) if (phaseVisible(an, i)) pos++;
+    return pos;
+  }
+  function keepWizardInView(){
+    var headH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+    if (document.getElementById("cotacao").getBoundingClientRect().top < headH) scrollCardBelowHeader();
+    setTimeout(reassertWizardScroll, 450);
+  }
   function buildSteps(){
     isAuto = selSeguro.value === "Seguro Auto";
     isVida = selSeguro.value === "Seguro de Vida";
@@ -2831,6 +2939,8 @@
       document.getElementById("sz-plano-note").classList.toggle("show", !emp);
     }
     currentStep = 0;
+    phaseByStep = {};
+    currentPhase = 0;
     renderStepNav();
     showStep(0);
   }
@@ -2843,9 +2953,20 @@
       var cls = (curDisp===-1 || i<curDisp) ? "done" : (i===curDisp ? "active" : "");
       return '<span class="'+cls+'">'+(i+1)+'. '+stepLabels[k]+'</span>';
     }).join("");
-    document.getElementById("wzStepLabel").textContent = "Passo " + (curDisp===-1 ? displayKeys.length : curDisp+1) + " de " + displayKeys.length;
+    /* progresso por fases: cada fase conta como um passo, então o número
+       acompanha a tela atual mesmo dentro de um passo longo */
+    var totalPh = 0, posPh = 0;
+    for (var i = 0; i < displayKeys.length; i++){
+      var cntPh = stepPhaseCount(displayKeys[i]);
+      totalPh += cntPh;
+      if (curDisp === -1) posPh = totalPh;
+      else if (i < curDisp) posPh += cntPh;
+      else if (i === curDisp) posPh += stepPhasePosition(displayKeys[i]);
+    }
+    var curNum = curDisp === -1 ? totalPh : posPh + 1;
+    document.getElementById("wzStepLabel").textContent = "Passo " + curNum + " de " + totalPh;
     document.getElementById("wzStepName").textContent = stepLabels[stepKeys[currentStep]];
-    document.getElementById("wzProgressFill").style.width = Math.round(((currentStep+1)/stepKeys.length)*100) + "%";
+    document.getElementById("wzProgressFill").style.width = Math.round((curNum/totalPh)*100) + "%";
   }
   function escHtml(s){ return (s || "").replace(/</g,"&lt;"); }
   function buildReview(){
@@ -3375,7 +3496,7 @@
     }).join("");
     document.getElementById("reviewBlocksRisco").innerHTML = '<div class="review-block"><div class="review-block-head"><h4>Você</h4><button type="button" class="btn-edit" data-edit="0">Editar Você</button></div><dl>'+rowsHtml+'</dl></div>';
   }
-  function showStep(idx){
+  function showStep(idx, resetPhase){
     currentStep = idx;
     document.querySelectorAll(".wz-step").forEach(function(s){ s.classList.toggle("active", s.getAttribute("data-step")===stepKeys[idx]); });
     if (stepKeys[idx]==="revisao") buildReview();
@@ -3398,6 +3519,12 @@
     if (stepKeys[idx]==="fiancarevisao") buildReviewFianca();
     if (stepKeys[idx]==="garantiarevisao") buildReviewGarantia();
     if (stepKeys[idx]==="riscorevisao") buildReviewRisco();
+    /* fase atual do passo: volta para a última fase visitada, ou para a
+       primeira quando o salto veio da revisão (Editar) */
+    var stepKey = stepKeys[idx];
+    if (resetPhase || !(stepKey in phaseByStep)) currentPhase = 0;
+    else currentPhase = phaseByStep[stepKey];
+    applyPhase();
     renderStepNav();
     document.getElementById("sideNome").textContent = (document.getElementById(isVida ? "vzNome" : (isResidencial ? "rzNome" : (isSaude ? "szNome" : (isConsorcio ? "czNome" : (isMoto ? "mzNome" : (isViagem ? "vgNome" : (isAcidentes ? "azNome" : (isBike ? "bzNome" : (isEquipamentos ? "ezNome" : (isEducacional ? "edNome" : (isOdontologico ? "odNome" : (isPet ? "pzNome" : (isFrota ? "fzNome" : (isDO ? "doNome" : (isAgricola ? "agNome" : (isMaquinas ? "mqNome" : (isFianca ? "fiNome" : (isGarantia ? "gaNome" : (isRisco ? "reNome" : "wzNome"))))))))))))))))))).value.trim().split(" ")[0] || "tudo bem");
     document.getElementById("sideSeguro").textContent = selSeguro.value || "Seguro Auto";
@@ -3738,15 +3865,32 @@
     var finishBtn = ev.target.closest("[data-finish]");
     var editBtn = ev.target.closest("[data-edit]");
     if (editBtn){
-      showStep(parseInt(editBtn.getAttribute("data-edit"), 10));
+      showStep(parseInt(editBtn.getAttribute("data-edit"), 10), true);
       return;
     }
     if (nextBtn){
       if (!validateStep(stepKeys[currentStep])) return;
-      if (currentStep < stepKeys.length-1) showStep(currentStep+1);
+      /* dentro do passo, avança de fase; só troca de passo na última fase */
+      var anNext = analyzeStep(stepEl(stepKeys[currentStep]));
+      var nxtPh = -1;
+      for (var p = currentPhase + 1; p < anNext.phases.length; p++){ if (phaseVisible(anNext, p)){ nxtPh = p; break; } }
+      if (nxtPh !== -1){
+        currentPhase = nxtPh;
+        applyPhase();
+        renderStepNav();
+        keepWizardInView();
+      } else if (currentStep < stepKeys.length-1) showStep(currentStep+1);
     }
     if (backBtn){
-      if (currentStep===0){
+      var anBack = analyzeStep(stepEl(stepKeys[currentStep]));
+      var prvPh = -1;
+      for (var q = currentPhase - 1; q >= 0; q--){ if (phaseVisible(anBack, q)){ prvPh = q; break; } }
+      if (prvPh !== -1){
+        currentPhase = prvPh;
+        applyPhase();
+        renderStepNav();
+        keepWizardInView();
+      } else if (currentStep===0){
         wizardEl.classList.remove("show"); heroIn.classList.remove("wizard-mode"); form.style.display=""; document.getElementById("cotacao").scrollIntoView({behavior:"smooth", block:"center"});
       } else showStep(currentStep-1);
     }
