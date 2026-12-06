@@ -2289,6 +2289,41 @@
   var stepLabels = {voce:"Você", carro:"Seu carro", onde:"Onde ele fica", quem:"Quem dirige", seguroatual:"Seguro atual", revisao:"Revisão", local:"Onde você está", vidavoce:"Você", vidasobre:"Sobre você", vidacobertura:"Cobertura", vidarevisao:"Revisão", resvoce:"Você", resimovel:"O imóvel", resrevisao:"Revisão", saudevoce:"Você", sauderevisao:"Revisão", consvoce:"Você", consorcio:"O consórcio", consrevisao:"Revisão", motovoce:"Você", motomoto:"Sua moto", motoonde:"Onde ela fica", motoquem:"Quem dirige", motoseguro:"Seguro atual", motorevisao:"Revisão", viagemvoce:"Você", viagem:"A viagem", viagemrevisao:"Revisão", acidvoce:"Você", acidsobre:"Sobre você", acidcobertura:"Cobertura", acidrevisao:"Revisão", bikevoce:"Você", bikesobre:"Sua bike", bikerevisao:"Revisão", equipvoce:"Você", equipequip:"O equipamento", equiprevisao:"Revisão", educvoce:"Você", educrevisao:"Revisão", odontovoce:"Você", odontorevisao:"Revisão", petvoce:"Você", petrevisao:"Revisão", frotavoce:"Você", frotaempresa:"A empresa", frotarevisao:"Revisão", dovoce:"Você", dorevisao:"Revisão", agrivoce:"Você", agrorevisao:"Revisão", maqvoce:"Você", maqequip:"O equipamento", maqrevisao:"Revisão", fiancavoce:"Você", fiancarevisao:"Revisão", garantiavoce:"Você", garantiarevisao:"Revisão", riscovoce:"Você", riscorevisao:"Revisão"};
   var currentStep = 0;
 
+  /* ----- rolagem do assistente (correção robusta para iOS Safari) -----
+     A correção anterior media a posição e repunha a rolagem no mesmo
+     instante da troca de layout, com uma rolagem suave. No iPhone ela
+     não segura: o CSS tem scroll-behavior:smooth, então o "auto" do
+     scrollTo vira animação — e o Safari cancela rolagens suaves quando
+     o teclado fecha e a barra de endereço muda de tamanho logo depois
+     do toque. Além disso o showStep(0) disparava outra rolagem suave
+     concorrente para o topo do cartão. Por isso a página acabava no
+     início. Agora há um único ponto de rolagem: salto instantâneo
+     (scroll-behavior desligado só para o salto), medido depois de o
+     layout assentar, com o topo do cartão logo abaixo do cabeçalho
+     fixo — e uma reafirmação única ~450 ms depois, caso o fechamento
+     do teclado tenha mexido na rolagem de novo. */
+  var headerEl = document.querySelector("header");
+  var suppressStepScroll = false;
+  function wizardScrollTarget(){
+    var card = document.getElementById("cotacao");
+    var headH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+    return Math.max(0, card.getBoundingClientRect().top + window.scrollY - headH - 8);
+  }
+  function scrollCardBelowHeader(){
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    try { window.scrollTo({top: wizardScrollTarget(), behavior: "instant"}); }
+    catch (e) { window.scrollTo(0, wizardScrollTarget()); }
+    root.style.scrollBehavior = prev;
+  }
+  function reassertWizardScroll(){
+    var card = document.getElementById("cotacao");
+    var headH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+    var top = card.getBoundingClientRect().top;
+    if (top < headH - 4 || top > headH + 40) scrollCardBelowHeader();
+  }
+
   var MODELOS = {
     "Fiat":["Argo","Cronos","Mobi","Toro","Strada","Pulse","Fastback","Fiorino","Uno","Palio","Siena","Outro modelo"],
     "GM - Chevrolet":["Onix","Onix Plus","Tracker","Montana","S10","Spin","Equinox","Cruze","Prisma","Outro modelo"],
@@ -3367,9 +3402,14 @@
     document.getElementById("sideNome").textContent = (document.getElementById(isVida ? "vzNome" : (isResidencial ? "rzNome" : (isSaude ? "szNome" : (isConsorcio ? "czNome" : (isMoto ? "mzNome" : (isViagem ? "vgNome" : (isAcidentes ? "azNome" : (isBike ? "bzNome" : (isEquipamentos ? "ezNome" : (isEducacional ? "edNome" : (isOdontologico ? "odNome" : (isPet ? "pzNome" : (isFrota ? "fzNome" : (isDO ? "doNome" : (isAgricola ? "agNome" : (isMaquinas ? "mqNome" : (isFianca ? "fiNome" : (isGarantia ? "gaNome" : (isRisco ? "reNome" : "wzNome"))))))))))))))))))).value.trim().split(" ")[0] || "tudo bem");
     document.getElementById("sideSeguro").textContent = selSeguro.value || "Seguro Auto";
     /* só rola até o cartão quando o topo dele já saiu da vista — trocar de passo
-       não perde a posição de quem estava lendo o passo atual */
-    var cotRect = document.getElementById("cotacao").getBoundingClientRect();
-    if (cotRect.top < 0) document.getElementById("cotacao").scrollIntoView({behavior:"smooth", block:"start"});
+       não perde a posição de quem estava lendo o passo atual. O topo do cartão
+       fica logo abaixo do cabeçalho fixo (antes ia para o y=0 e ficava escondido
+       atrás dele). Durante a abertura do assistente a rolagem é feita pelo
+       handler de submit, então aqui ela é suprimida. */
+    if (!suppressStepScroll){
+      var headH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      if (document.getElementById("cotacao").getBoundingClientRect().top < headH) scrollCardBelowHeader();
+    }
   }
   function validateStep(key){
     var ok = true;
@@ -4111,17 +4151,26 @@
     document.getElementById("reDoc").value = inpDoc.value;
     document.getElementById("reLabelDoc").textContent = mode==="empresa" ? "CNPJ" : "CPF ou CNPJ";
     document.getElementById("reErrDoc").textContent = mode==="empresa" ? "Digite um CNPJ válido." : "Digite um CPF ou CNPJ válido.";
-    /* guarda onde o cartão da cotação estava na tela antes de abrir o assistente */
-    var cotEl = document.getElementById("cotacao");
-    var cotTopBefore = cotEl.getBoundingClientRect().top;
     form.style.display = "none";
     heroIn.classList.add("wizard-mode");
     wizardEl.classList.add("show");
+    /* a rolagem do passo 0 é suprimida: a abertura rola uma única vez,
+       abaixo, depois de o layout assentar */
+    suppressStepScroll = true;
     buildSteps();
-    /* mantém a página onde estava: o assistente abre no lugar do formulário,
-       em vez de a página subir para o início quando o conteúdo acima some */
-    var keepTop = cotTopBefore < 0 ? 0 : cotTopBefore;
-    window.scrollTo({top: window.scrollY + cotEl.getBoundingClientRect().top - keepTop, behavior: "auto"});
+    suppressStepScroll = false;
+    /* abre o assistente no lugar do formulário: o topo do cartão fica logo
+       abaixo do cabeçalho fixo. A rolagem espera dois frames para medir com
+       o layout já assentado (medir no mesmo instante da troca de display
+       usa alturas antigas no Safari) e é instantânea, para não ser cancelada
+       quando o teclado do iOS fecha. Uma reafirmação única ~450 ms depois
+       cobre o caso de o fechamento do teclado mexer na rolagem de novo. */
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        scrollCardBelowHeader();
+        setTimeout(reassertWizardScroll, 450);
+      });
+    });
   });
 
   document.getElementById("btnAgain").addEventListener("click", function(){
