@@ -3366,7 +3366,10 @@
     renderStepNav();
     document.getElementById("sideNome").textContent = (document.getElementById(isVida ? "vzNome" : (isResidencial ? "rzNome" : (isSaude ? "szNome" : (isConsorcio ? "czNome" : (isMoto ? "mzNome" : (isViagem ? "vgNome" : (isAcidentes ? "azNome" : (isBike ? "bzNome" : (isEquipamentos ? "ezNome" : (isEducacional ? "edNome" : (isOdontologico ? "odNome" : (isPet ? "pzNome" : (isFrota ? "fzNome" : (isDO ? "doNome" : (isAgricola ? "agNome" : (isMaquinas ? "mqNome" : (isFianca ? "fiNome" : (isGarantia ? "gaNome" : (isRisco ? "reNome" : "wzNome"))))))))))))))))))).value.trim().split(" ")[0] || "tudo bem");
     document.getElementById("sideSeguro").textContent = selSeguro.value || "Seguro Auto";
-    document.getElementById("cotacao").scrollIntoView({behavior:"smooth", block:"start"});
+    /* só rola até o cartão quando o topo dele já saiu da vista — trocar de passo
+       não perde a posição de quem estava lendo o passo atual */
+    var cotRect = document.getElementById("cotacao").getBoundingClientRect();
+    if (cotRect.top < 0) document.getElementById("cotacao").scrollIntoView({behavior:"smooth", block:"start"});
   }
   function validateStep(key){
     var ok = true;
@@ -4108,10 +4111,17 @@
     document.getElementById("reDoc").value = inpDoc.value;
     document.getElementById("reLabelDoc").textContent = mode==="empresa" ? "CNPJ" : "CPF ou CNPJ";
     document.getElementById("reErrDoc").textContent = mode==="empresa" ? "Digite um CNPJ válido." : "Digite um CPF ou CNPJ válido.";
+    /* guarda onde o cartão da cotação estava na tela antes de abrir o assistente */
+    var cotEl = document.getElementById("cotacao");
+    var cotTopBefore = cotEl.getBoundingClientRect().top;
     form.style.display = "none";
     heroIn.classList.add("wizard-mode");
     wizardEl.classList.add("show");
     buildSteps();
+    /* mantém a página onde estava: o assistente abre no lugar do formulário,
+       em vez de a página subir para o início quando o conteúdo acima some */
+    var keepTop = cotTopBefore < 0 ? 0 : cotTopBefore;
+    window.scrollTo({top: window.scrollY + cotEl.getBoundingClientRect().top - keepTop, behavior: "auto"});
   });
 
   document.getElementById("btnAgain").addEventListener("click", function(){
