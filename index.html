@@ -83,6 +83,9 @@
     nav.main a:not(.btn-wa){display:none}
     nav.main{margin-left:auto}
     .btn-wa{padding:10px 16px;font-size:.9rem}
+    /* "Seguros" fica escondido no celular — no topo ficam só
+       "Para você", "Empresa" e "Consórcios". */
+    .menu-item-static{display:none}
   }
 
   /* ---------- Top menu (Para você / Empresa) ---------- */
@@ -105,7 +108,9 @@
   @media (prefers-color-scheme: dark){ .menu-link:hover{color:var(--yellow)} }
   @media (max-width:760px){
     nav.main{gap:14px}
-    .menu-panel{position:fixed;left:12px;right:12px;top:70px;transform:none;max-height:calc(100vh - 90px);overflow-y:auto;padding:16px}
+    /* O cabeçalho no celular tem duas linhas (logo + menu), então o
+       painel abre abaixo dele e não por cima dos itens do menu. */
+    .menu-panel{position:fixed;left:12px;right:12px;top:124px;transform:none;max-height:calc(100vh - 140px);overflow-y:auto;padding:16px}
     .menu-groups{grid-template-columns:1fr;min-width:0}
     .menu-list{grid-template-columns:1fr;min-width:0}
     .menu-btn{font-size:.9rem}
@@ -124,7 +129,9 @@
   .seg-link:hover .seg-desc{color:var(--ink-2)}
   @media (max-width:760px){
     .header-in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:4px}
-    nav.main{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+    /* No celular o menu vira uma segunda linha compacta abaixo do logo,
+       com "Para você", "Empresa" e "Consórcios" — sem apertar. */
+    nav.main{flex-wrap:wrap;justify-content:flex-start;gap:16px;row-gap:4px;flex-basis:100%;margin-left:0}
     .menu-panel-seguros{left:12px;right:12px;transform:none;width:auto}
     .seg-cols{grid-template-columns:1fr}
     .seg-list{grid-template-columns:1fr}
