@@ -3894,14 +3894,14 @@
     var dados = {};
     rows.forEach(function(r){ dados[r[0]] = r[1]; });
     lastPayload = {
-      origem: "landing-page",
-      tipo: tipoLabel,
-      seguro: selSeguro.value,
-      nome: nome,
-      whatsapp: document.getElementById(srcFone).value,
+      name: nome,
+      phone: document.getElementById(srcFone).value,
       email: document.getElementById(srcEmail).value.trim(),
-      documento: document.getElementById(srcDoc).value,
-      dados: dados,
+      document: document.getElementById(srcDoc).value,
+      client_type: tipoLabel,
+      product: selSeguro.value,
+      details: dados,
+      origem: "landing-page",
       resumo: waLines.join("\n")
     };
     document.getElementById("fullSummary").innerHTML = rows.map(function(r){ return '<div><dt>'+r[0]+'</dt><dd>'+r[1].replace(/</g,"&lt;")+'</dd></div>'; }).join("");
