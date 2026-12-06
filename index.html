@@ -149,8 +149,20 @@
   .step h3{font-size:.98rem;color:#fff;font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:0}
   .step p{font-size:.85rem;color:#bccfe2;margin-top:3px}
   @media (max-width:920px){
-    .hero-in{grid-template-columns:1fr;padding:38px 0 44px;gap:32px}
-    .how{max-width:none}
+    /* No celular o formulário vem logo após o título e o subtítulo:
+       .hero-copy vira "display:contents" para os filhos participarem
+       da ordem do flex junto com o formulário. Desktop não muda. */
+    .hero-in{display:flex;flex-direction:column;padding:38px 0 44px;gap:0}
+    .hero-copy{display:contents}
+    .hero-copy h1{order:1}
+    .hero-lead{order:2}
+    .quote-card{order:3;margin-top:30px}
+    .hero-pills{display:contents}
+    .pill-stars{order:4;margin-top:22px}
+    .how{max-width:none;order:5}
+    /* "Todo o Brasil" sai do topo no celular — a mesma informação já
+       está no final da página (unidades e rodapé). */
+    .pill-brasil{display:none}
   }
   @media (max-width:520px){ .steps{grid-template-columns:1fr;gap:14px} }
 
@@ -585,8 +597,8 @@
         <h1>Bora! Cuidar<br />do que <em>importa</em><br />pra você.</h1>
         <p class="hero-lead">Comparamos as principais seguradoras do país e enviamos a sua cotação pelo WhatsApp. Atendimento em todo o Brasil, sem compromisso.</p>
         <div class="hero-pills">
-          <span class="pill"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 no Google</span>
-          <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Todo o Brasil · Unidades em Ubatuba e São José dos Campos</span>
+          <span class="pill pill-stars"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 no Google</span>
+          <span class="pill pill-brasil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Todo o Brasil · Unidades em Ubatuba e São José dos Campos</span>
         </div>
         <div class="how" id="como-funciona">
           <h2 class="how-title">Como funciona</h2>
