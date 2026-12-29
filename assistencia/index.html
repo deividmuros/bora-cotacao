@@ -9,10 +9,11 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0e110e;--card:#171b17;--ink:#eef3ee;--muted:#9aa79c;--line:#262d26;--green:#2fd67a;--tel:#eef3ee;--telink:#101410;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px 48px}
-header{background:#fff;margin:0 -20px;padding:26px 20px 18px;text-align:center}
+/* Faixa do cabeçalho é branca nos dois temas (logo oficial intacta): texto do cabeçalho sempre escuro */
+header{background:#fff;color:#101410;margin:0 -20px;padding:26px 20px 18px;text-align:center}
 .logo{max-width:210px;width:100%;height:auto;margin:0 auto}
-h1{font-size:2rem;margin:18px 0 6px;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--green)}
-.sub{color:var(--muted);margin:0}.sub strong{color:var(--ink)}
+h1{font-size:2rem;margin:18px 0 6px;letter-spacing:-.02em}h1 em{font-style:normal;color:#007a3d}
+.sub{color:#5b665c;margin:0}.sub strong{color:#101410}
 .alert{background:#fff8e1;border:1px solid #e3c565;color:#5c4a12;border-radius:14px;padding:14px 16px;margin:18px 0}
 .searchbar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
 .search{width:100%;min-height:52px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 20px;font-size:1rem}
