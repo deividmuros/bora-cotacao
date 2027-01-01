@@ -197,6 +197,15 @@
   .btn-submit{width:100%;margin-top:20px;background:var(--yellow);color:#0b0e13;font-size:1.05rem;padding:15px 22px}
   .btn-submit:hover{background:var(--yellow-strong)}
   .privacy{font-size:.76rem;color:var(--muted);margin-top:13px;line-height:1.5}
+  .btn-app{background:var(--teal);color:#fff;flex-shrink:0}
+  .btn-app:hover{background:var(--teal-deep);color:#fff}
+  @media (max-width:1300px){ nav.main{gap:13px} nav.main a.btn-wa{padding:11px 15px;font-size:.92rem;white-space:nowrap} .btn-app{padding:11px 17px;white-space:nowrap} }
+  @media (max-width:760px){ .btn-app{order:2;margin-left:auto;padding:10px 16px;font-size:.9rem} nav.main{order:3} }
+  .app-entry{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+  .app-entry h3{font-size:1rem;margin-bottom:5px}
+  .app-entry p{font-size:.88rem;color:var(--muted);line-height:1.5;margin-bottom:13px}
+  .app-entry .btn{width:100%}
+  .app-entry-success{margin:18px 0;text-align:center}
   .form-success{display:none;text-align:center;padding:14px 4px 6px}
   .form-success.show{display:block}
   .success-icon{width:62px;height:62px;border-radius:50%;background:var(--yellow-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--teal)}
@@ -561,6 +570,7 @@
         Falar no WhatsApp
       </a>
     </nav>
+    <a class="btn btn-app" href="https://app.grupoboracuidar.com.br/">App Bora!</a>
   </div>
 </header>
 
@@ -696,6 +706,11 @@
             Quero minha cotação
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <div class="app-entry">
+            <h3>Prefere pelo app?</h3>
+            <p>Já é cliente Bora!? Acesse o app para ver seus seguros e a Assistência 24h. Se ainda não ativou, entre com seu CPF e o código enviado ao seu e-mail cadastrado.</p>
+            <a class="btn btn-app" href="https://app.grupoboracuidar.com.br/">Acessar o app Bora!</a>
+          </div>
           <p class="privacy">Ao enviar, você autoriza a Bora! Cuidar a falar com você pelo WhatsApp sobre esta cotação. Sem spam e sem compromisso.</p>
         </form>
 
@@ -1593,6 +1608,11 @@
               <div><dt>Nome</dt><dd id="sumNome">—</dd></div>
               <div><dt>WhatsApp</dt><dd id="sumFone">—</dd></div>
             </dl>
+            <div class="app-entry app-entry-success">
+              <h3>Prefere pelo app?</h3>
+              <p>Já é cliente Bora!? Acesse o app para ver seus seguros e a Assistência 24h. Se ainda não ativou, entre com seu CPF e o código enviado ao seu e-mail cadastrado.</p>
+              <a class="btn btn-app" href="https://app.grupoboracuidar.com.br/">Acessar o app Bora!</a>
+            </div>
             <button type="button" class="btn btn-yellow" id="btnAgain" style="width:100%">Enviar outra cotação</button>
           </div>
           <div id="sendError" hidden>
@@ -1752,6 +1772,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-ghost" href="https://wa.me/5512988666092?text=Ol%C3%A1!%20Quero%20fazer%20uma%20cota%C3%A7%C3%A3o%20de%20seguro." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn btn-ghost" href="https://app.grupoboracuidar.com.br/">App Bora!</a>
       </div>
     </div>
   </section>
